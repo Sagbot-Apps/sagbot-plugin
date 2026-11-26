@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sagbot": {
+      "type": "http",
+      "url": "https://mcp.sagbot.app/mcp"
+    }
+  }
+}

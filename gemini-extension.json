@@ -1,0 +1,10 @@
+{
+  "name": "sagbot",
+  "version": "1.0.0",
+  "description": "Check your website's AI readiness and fix it from your repo: SagBot scans the live site, your agent applies the fixes, then rescans.",
+  "mcpServers": {
+    "sagbot": {
+      "httpUrl": "https://mcp.sagbot.app/mcp"
+    }
+  }
+}

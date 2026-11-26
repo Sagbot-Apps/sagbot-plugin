@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "sagbot": {
+      "serverUrl": "https://mcp.sagbot.app/mcp"
+    }
+  }
+}

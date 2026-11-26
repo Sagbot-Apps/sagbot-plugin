@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sagbot",
+  "version": "1.0.0",
+  "description": "Check your website's AI readiness and fix it from your repo: SagBot scans the live site, your agent applies the fixes, then rescans.",
+  "author": {
+    "name": "SagBot",
+    "url": "https://sagbot.app"
+  },
+  "homepage": "https://sagbot.app/mcp",
+  "repository": "https://github.com/Sagbot-Apps/sagbot-plugin",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "geo",
+    "ai-visibility",
+    "llms-txt",
+    "robots-txt",
+    "schema",
+    "mcp",
+    "ai-readiness"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SagBot",
+        "logo": "./assets/logo.svg"
+      }
+    }
+  }
+}
