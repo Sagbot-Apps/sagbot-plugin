@@ -9,7 +9,7 @@ SagBot scans a live website and returns two scores, Agent-ready (can AI bots and
 Answer-ready (will answer engines cite it), plus every failed or partial check with a fix written for a coding agent.
 You run the loop: scan, fix in this repo, the user deploys, rescan.
 
-The tools come from the `sagbot` MCP server: `scan_site` and `get_latest_scan`. Never ask the user for a SagBot
+The tools come from the `sagbot` MCP server: `scan_site`, `get_latest_scan` and `get_balance`. Never ask the user for a SagBot
 token and never handle one: the server signs the user in through the browser.
 
 ## 1. Which site
@@ -28,7 +28,8 @@ Tell the user, once, before the first scan:
 
 - The first call may open SagBot in the browser to sign in. A new email gets a free account.
 - A domain they verify in SagBot is scanned free, with no daily limit. Other sites get 3 free scans a day, then
-  $0.06 each from a prepaid SagBot balance.
+  $0.06 each from a prepaid SagBot balance. `get_balance` reads the balance for free; if a scan is refused because
+  the balance is too low, tell the user and give them the top-up link from the error.
 
 If the site is theirs and not verified yet, offer to verify it first: it takes one DNS TXT record from
 https://sagbot.app/dashboard/domains. You can't add DNS records from the repo, so say where to do it and wait. If the
