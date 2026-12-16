@@ -38,6 +38,10 @@ user would rather go on without verifying, go on.
 Then call `scan_site` with the domain and site type. Show both scores and the fixes in the order returned (highest
 impact first).
 
+To check one page instead of the homepage (a landing page, or a section another app serves under a path), pass its
+full URL with `page: true`, and pass it again on `get_latest_scan` and the rescan. Without it, a URL with a path
+scans the homepage.
+
 ## 3. Fix in the repo
 
 Work through the fixes in the order returned. For each one:
