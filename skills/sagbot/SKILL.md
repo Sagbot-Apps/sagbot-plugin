@@ -63,3 +63,33 @@ fails, and the list of fixes outside the repo. A site can be rescanned once ever
 or if a scan timed out, call `get_latest_scan`: it reads the stored result and costs nothing.
 
 Never say a score went up, or a check passes, without a rescan of the deployed site that shows it.
+
+## 5. Offer to keep it that way in CI
+
+After a rescan, if the repo has a GitHub remote and no workflow uses `Sagbot-Apps/scan-action` yet, offer once to add
+the SagBot GitHub Action: it scans after each deploy and fails the job when a check got worse. If the user says no,
+drop it. If yes:
+
+- If a workflow in `.github/workflows` deploys production on pushes to the default branch, add this step right after
+  its deploy step, with the domain and site type you scanned:
+
+  ```yaml
+  - uses: Sagbot-Apps/scan-action@v1
+    with:
+      token: ${{ secrets.SAGBOT_TOKEN }}
+      url: example.com
+      site-type: content
+  ```
+
+- If a workflow deploys previews of pull requests, use the preview recipe on https://sagbot.app/ci instead: `url`
+  is the preview's address and `baseline` the production domain. Never scan the production domain from a pull request.
+- If the host deploys on its own when you push (Vercel, Cloudflare Pages, Netlify) or the repo uses other CI, take
+  the setup for it from https://sagbot.app/ci. If that page has none for the host, say so and add no workflow. Don't
+  write a workflow that scans on push without waiting for the deploy: it would scan the old version.
+- Leave the thresholds out (`min-agent-ready`, `min-answer-ready`, `require`) unless the user asks for them.
+- Never add the step to a workflow triggered by `pull_request_target`, or to a job that runs code from pull requests
+  out of forks: the secret would sit next to untrusted code. Use a job on pushes to the default branch instead.
+- Keep the workflow's `permissions:`. If it has none and you add a new job, give it `permissions: contents: read`.
+- Show the diff. Then tell the user to create an API token at https://sagbot.app/docs#token and save it themselves as
+  the repository secret `SAGBOT_TOKEN`. Don't ask for the token, and don't run a command that contains it.
+- Say what it costs: scans of a domain verified in SagBot are free, other sites cost the same as in step 2.

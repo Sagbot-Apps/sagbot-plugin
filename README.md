@@ -30,6 +30,10 @@ Ask your agent something like "check my site with SagBot and fix what you can". 
 (or asks), confirms it with you, scans, and works through the fixes in order of impact. Fixes that live outside the
 repo, such as DNS or CDN settings, come back as a list for you. After you deploy, it rescans once and shows what moved.
 
+After that rescan it offers, once, to add the [SagBot GitHub Action](https://sagbot.app/ci) to your workflow, so a deploy
+that makes a check worse fails the job. You create the API token for it and save it as a repository secret yourself; the
+agent never sees it.
+
 On the first scan your agent opens SagBot in the browser. Sign in with your email, Google or GitHub (a new email gets
 a free account) and press Allow. You can revoke the connection any time in
 [Account → Credentials](https://sagbot.app/account/credentials).
