@@ -42,7 +42,7 @@ a free account) and press Allow. You can revoke the connection any time in
 
 A domain you verify in SagBot (one DNS TXT record, at [My domains](https://sagbot.app/dashboard/domains)) is scanned
 free with no daily limit. Other sites get 3 free scans a day, then $0.06 each from a prepaid SagBot balance. Reading a
-stored result again is free.
+stored result again is free. `private: true` on `scan_site` runs a private scan ($0.085, always fresh, seen only by your account and SagBot admins); `get_latest_scan` with `private: true` reads it back for free. The High rate limit tier is REST only.
 
 ## What is sent to SagBot
 

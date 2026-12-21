@@ -29,7 +29,8 @@ Tell the user, once, before the first scan:
 - The first call may open SagBot in the browser to sign in. A new email gets a free account.
 - A domain they verify in SagBot is scanned free, with no daily limit. Other sites get 3 free scans a day, then
   $0.06 each from a prepaid SagBot balance. `get_balance` reads the balance for free; if a scan is refused because
-  the balance is too low, tell the user and give them the top-up link from the error.
+  the balance is too low, tell the user and give them the top-up link from the error. `private: true` on `scan_site` runs a private scan ($0.085, always fresh, never public); `get_latest_scan` with
+  `private: true` reads it back for free. The High rate limit tier is REST only.
 
 If the site is theirs and not verified yet, offer to verify it first: it takes one DNS TXT record from
 https://sagbot.app/dashboard/domains. You can't add DNS records from the repo, so say where to do it and wait. If the
