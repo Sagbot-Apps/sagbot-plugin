@@ -6,7 +6,7 @@ description: Check a website's AI readiness with SagBot and fix what it finds in
 # SagBot: scan, fix, rescan
 
 SagBot scans a live website and returns two scores, Agent-ready (can AI bots and agents reach and use it) and
-Answer-ready (will answer engines cite it), plus every failed or partial check with a fix written for a coding agent.
+Answer-ready (is its text easy for AI to quote), plus every failed or partial check with a fix written for a coding agent.
 You run the loop: scan, fix in this repo, the user deploys, rescan.
 
 The tools come from the `sagbot` MCP server: `scan_site`, `get_latest_scan` and `get_balance`. Never ask the user for a SagBot
